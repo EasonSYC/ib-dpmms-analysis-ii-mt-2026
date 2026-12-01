@@ -78,12 +78,16 @@ This is also known as the \term{Banach Fixed Point Theorem} or the \term{Banach-
 \subsection{Inverse Function Theorem}
 
 \begin{theorem}[Inverse Function Theorem]
+    \label{thm:inverse-function-thm}%
     Let \(U \subseteq \RR^n\) be open, and left \(\functiondomain{f}{U}{\RR^n}\) be a \(\contClass{1}\) function (i.e., that the first partial derivatives of \(f\) exist and are continuous). Let \(a \in U\), and suppose that the derivative \(\functiondomain{\dvOp f\pqty{a}}{\RR^n}{\RR^n}\) is invertible. Then there exists an open set \(V \subseteq U\) containing \(a \in V\), and an open set \(W \subseteq \RR^n\) containing \(f\pqty{a} \in W\), such that the restriction \(\functiondomain{\rightbar{f}_V}{V}{W}\) is a \term{diffeomorphism}, that is, \(\rightbar{f}_V\) is bijective, and both \(\rightbar{f}_V\) and its inverse \(\functiondomain{\rightbar{f}_V^{-1}}{W}{V}\) are \(\contClass{1}\).
 \end{theorem}
 
-\begin{remark}
-    The theorem says for a \(\contClass{1}\) map \(\functiondomain{f}{U}{\RR^n}\), that if ``\(f\) is invertible at the linear level at \(a\)'', then the original map\(f\) is invertible near \(a\).
-\end{remark}
+\begin{remarks}
+    \begin{itemize}
+        \item The theorem says for a \(\contClass{1}\) map \(\functiondomain{f}{U}{\RR^n}\), that if ``\(f\) is invertible at the linear level at \(a\)'', then the original map\(f\) is invertible near \(a\).
+        \item Even \(f in \contClass{1}\) and \(\dvOp f\pqty{a}\) is invertible for all \(a \in u\), it does not follow that \(f\) is a global diffeomorphism in to its image.
+    \end{itemize}
+\end{remarks}
 
 \begin{proof}
     By replacing \(f\) with \(\pqty{\dvOp f\pqty{a}}\inverse \circ f\), we may assume without loss of generality, that \(\dvOp f\pqty{a} = \identity_{\RR^n}\) is the identity map. Since \(f\) is \(\contClass{1}\), there is some \(r > 0\), such that
@@ -102,7 +106,153 @@ This is also known as the \term{Banach Fixed Point Theorem} or the \term{Banach-
 
     Note that \(W\) is open, so \(f\inverse\pqty{W}\) is open, since \(f\) is continuous. Hence \(V\) is open, and \(a \in V\).
 
-    \textbf{Step 1.} We first show that \(\rightbar{f}_V\) is a bijection.
+    \textbf{Step 1.} We first show that \(\rightbar{f}_V\) is a bijection. This is true if and only if for all \(y \in W\), there is a unique \(x \in V\) such that \(f\pqty{x} = y\). This is equivalent to show ing that there is a unique \(X\) such that
+    \[
+        y + x - f\pqty{x} = x.
+    \]
+
+    Consider a function
+    \[
+        \function{T}{U}{\RR^n}{x}{y + x - f\pqty{x}}
+    \]
+    and consider the restriction of \(T\) to the closure of \(\oball{a}{r}\), \(\closure{\oball{a}{r}}\).  For all \(x \in \closure{\oball{a}{r}}\), we have
+    \begin{align*}
+        \norm{T\pqty{x} - a} &= \norm{y + x - f\pqty{x} - a} \\
+        &= \norm{y - f\pqty{a} + f\pqty{a} - a - f\pqty{x} + x} \\
+        &\leq \norm{y - f\pqty{a}} + \norm{\pqty{f \pqty{a} - a} - \pqty{f\pqty{x} - a}} \\
+        &< \frac{r}{2} + \sup_{x \in \closure{\oball{a}{r}}} \norm[\textOp]{\dvOp f\pqty{x} - \identity} \norm{x - a} \\
+        &< \frac{r}{2} + \frac{r}{2} \\
+        &= r.
+    \end{align*}
+
+    So we have that
+    \[
+        \functiondomain{T}{\closure{\oball{a}{r}}}{\oball{a}{r} \subseteq \closure{\oball{a}{r}}}.
+    \]
+
+    To show that \(\rightbar{T}_{\closure{\oball{a}{r}}}\) is a contraction mapping, let \(x_1, x_2 \in \closure{\oball{a}{r}}\). Then we have
+    \begin{align*}
+        \norm{T\pqty{x_1} - T\pqty{x_2}} &= \norm{\pqty{x_1 - f\pqty{x_1}} - \pqty{x_2 - f\pqty{x_2}}} \\
+        &\leq \sup_{x \in \closure{\oball{a}{r}}} \norm[\textOp]{\dvOp f\pqty{x} - \identity} \norm{x_1 - x_2} \\
+        &\leq \frac{1}{2} \norm{x_1 - x_2}.
+    \end{align*}
+
+    So the restriction \(\functiondomain{T}{\closure{\oball{a}{r}}}{\closure{\oball{a}{r}}}\) is a contraction mapping. By the Contraction Mapping Theorem, there exists a unique \(x \in \closure{\oball{a}{r}}\), such that \(T\pqty{x} = x\). Since \(T\) maps into the open ball \(\oball{a}{r}\), we have \(x \in \oball{a}{r}\). Hence, for all \(y \in W\), there is a unique \(x \in V\), such that \(f\pqty{x} = y\). This shows that \(\rightbar{f}_V\) is a bijection.
+
+    \textbf{Step 2.} Let \(\functiondomain{g}{W}{V}\) be the inverse map. We show that \(\norm{g\pqty{y_1} - g\pqty{y_2}} \leq 2 \norm{y_1 - y_2}\) for all \(y_1, y_2 \in W\), i.e., \(g\) is \(2\)-Lipschitz.
+
+    Let \(x_1 = g\pqty{y_1}\), and \(x_2 = g\pqty{y_2}\). By previously, we have
+    \[
+        \norm{\pqty{x_1 - x_2} - \pqty{f\pqty{x_1} - f\pqty{x_2}}} \leq \frac{1}{2} \norm{x_1 - x_2},
+    \]
+    and by the triangular inequality, we have
+    \[
+        \norm{x_1 - x_2} - \norm{f\pqty{x_1} - f\pqty{x_2}} \leq \norm{\pqty{x_1 - x_2} - \pqty{f\pqty{x_1} - f\pqty{x_2}}} \leq \frac{1}{2} \norm{x_1 - x_2}.
+    \]
+
+    Hence,
+    \[
+        \norm{g\pqty{y_1} - g\pqty{y_2}} = \norm{x_1 - x_2} \leq 2 \norm{f\pqty{x_1} - f\pqty{x_2}} = 2 \norm{y_1 - y_2}.
+    \]
+
+    \textbf{Step 3.} We want to show that
+    \begin{enumerate}[label=(\roman*)]
+        \item \(\dvOp f\pqty{x}\) is invertible for all \(x \in \oball{a}{r}\); and
+        \item for all \(b \in W\), \(g\) is differentiable at \(b\), with
+        \[
+            \dvOp g\pqty{b} = \pqty{\dvOp f\pqty{g\pqty{b}}}\inverse.
+        \]
+    \end{enumerate}
+
+    First, we note that for all \(\vb{v} \in \RR^n \setminus \set{\vb{0}}\), we have
+    \[
+        \norm{\dvOp f\pqty{x} \vb{v} - \vb{v}} \leq \frac{1}{2} \norm{\vb{v}}
+    \]
+    so \(\dvOp f\pqty{x} \vb{v} \neq \vb{0}\). Hence, \(\dvOp f\pqty{x}\) has a trivial kernel, and is therefore invertible. 
+
+    Now, let \(g\pqty{b} = c\). We have
+    \begin{align*}
+        \norm{g\pqty{b + \vb{k}} - g\pqty{b} - \pqty{\dvOp f\pqty{c}}\inverse \vb{k}} &= \norm{g\pqty{f\pqty{c + \pqty{\dvOp f\pqty{c}}\inverse \vb{h}}} - c - \vb{h}} \\
+        &= \norm{g\pqty{f\pqty{c + \vb{h}} - \littleO\pqty{\vb{h}}} - g \circ f \pqty{c + \vb{h}}} \\
+        &\leq 2 \littleO\pqty{\norm{\vb{h}}} \\
+        &= \littleO\pqty{\norm{\vb{k}}}
+    \end{align*}
+    where we set \(\vb{h} = \pqty{\dvOp f\pqty{c}}\inverse \vb{k}\) and used the fact that \(g\) is \(2\)-Lipschitz.
+    
+    So \(g\) is differentiable at \(b\), with \(\dvOp g\pqty{b} = \pqty{\dvOp f\pqty{g\pqty{b}}}\inverse\).
+
+    \textbf{Step 4.} The derivative \(\dvOp g\) is continuous, since the map \(A \mapsto A\inverse\) is continuous on \(\GL_n\pqty{\RR}\), and \(g\) and \(\dvOp f\) are continuous. Hence, \(g\) is \(\contClass{1}\).
+\end{proof}
+
+\subsection{Implicit Function Theorem}
+
+\begin{notation}
+    For \(m < n\), we write \(\RR^n = \RR^{n - m} \times \RR^m\), and we denote the coordinates of \(\RR^n\) as \(\pqty{x, y}\), where \(x = \pqty{x_1, \ldots, x_{n - m}}\in \RR^{n - m}\) and \(y = \pqty{y_1, \ldots, y_m} \in \RR^m\).
+
+    For a differentiable map \(\functiondomain{f}{U}{\RR^m}\), where \(U \subseteq \RR^n = \RR^{n - m} \times \RR^m\) is open, we write
+    \[
+        \dvOp f\pqty{x, y} = \pmqty{\dvOp_x f\pqty{x, y} & \dvOp_y f\pqty{x, y}}
+    \]
+    where we have
+    \[
+        \dvOp_x f\pqty{x, y} = \pqty{\pdv{f_i}{x_j}}_{1 \leq i \leq m, 1 \leq j \leq n - m} \qand \dvOp_y f\pqty{x, y} = \pqty{\pdv{f_i}{y_j}}_{1 \leq i, j \leq m}.
+    \]
+
+    Importantly (but still non-trivially), there is the case where \(m = 1\) and \(n = 2\), and we look at maps \(\functiondomain{f}{U}{\RR}\), where \(U \subseteq \RR \times \RR\) is open.
+\end{notation}
+
+\begin{theorem}[Implicit Function Theorem]
+    Let \(U \subseteq \RR^n\) be open, \(m < n\), and let \(\functiondomain{f}{U}{\RR^m}\) be a \(\contClass{1}\) map. Take the set of points
+    \[
+        \Sigma = \set{\pqty{x, y} \in U}{f\pqty{x, y} = 0} = f\inverse \pqty{\set{0}},
+    \]
+    and we suppose that \(\pqty{a, b} \in \Sigma\) is such that \(\dvOp_y f\pqty{a, b}\) is invertible.
+
+    Then there exists an open set \(V \subseteq U\) with \(\pqty{a, b} \in V\), and an open set \(W \subseteq \RR^{n - m}\) with \(a \in W\), and a \(\contClass{1}\) map \(\functiondomain{g}{W}{\RR^m}\), such that
+    \[
+        \Sigma \cap V = \set{\pqty{x, g\pqty{x}}}{x \in W}
+    \]
+    is the graph of \(g\).
+\end{theorem}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{fig/implicit-function-theorem.png}
+    \caption{The Implicit Function Theorem}
+    \label{fig:implicit-function-theorem}
+\end{figure}
+
+If we visualise this in the case where \(m = 1\) and \(n = 2\), then we have a curve \(\Sigma\) in \(\RR^2\), and the theorem looks like \autoref{fig:implicit-function-theorem}.
+
+\begin{proof}
+    Define
+    \[
+        \functiondomain{F}{U}{\RR^n = \RR^{n - m} \times \RR^m}{\pqty{x, y}}{\pqty{x, f\pqty{x, y}}}.
+    \]
+
+    Then the derivative of \(F\) is block-diagonal
+    \[
+        \dvOp F\pqty{a, b} = \pmqty{I_{n - m} & O \\ \dvOp_x f\pqty{a, b} & \dvOp_y f\pqty{a, b}}
+    \]
+    so \autoref{thm:inverse-function-thm} (Inverse Function Theorem) applies.
+
+    Then there is some open set \(V \subseteq U\), with \(\pqty{a, b} \in V\), such that the restriction \(\functiondomain{\rightbar{F}_V}{V}{Q = F\pqty{V}}\) is a diffeomorphism, where \(Q = F\pqty{V} \subseteq \RR^n\) is open. Let \(\functiondomain{G}{Q}{V}\) be the inverse of \(f\), with
+    \[
+        G\pqty{x, y} = \pqty{G_1 \pqty{x, y}, G_2\pqty{x, y}} \in \RR^{n - m} \times \RR^m.
+    \]
+
+    We also note \(F\pqty{a, b} = \pqty{a, 0} \in Q\). So we have \(F \circ G = \identity_Q\), i.e.
+    \[
+        \forall \pqty{x, y} \in Q: \pqty{G_1 \pqty{x, y}, f\pqty{G_1 \pqty{x, y}, G_2\pqty{x, y}}} = \pqty{x, y}.
+    \]
+
+    So \(f\pqty{x, G_2\pqty{x, y}} = y\) for all \(x, y \in Q\). But we also have \(G \circ F = \identity_V\), which means
+    \[
+        \pqty{G_1 \pqty{x, f\pqty{x, y}}, G_2\pqty{x, f\pqty{x, y}}} = \pqty{x, y}
+    \]
+    for all \(\pqty{x, y} \in V\). So \(G_2 \pqty{x, f\pqty{x, y}} = y\) for all \(\pqty{x, y} \in V\).
+
+    Set \(W = Q \cap \pqty{\RR^{n - m} \times \set{0}}\) (to be the first \(\pqty{n - m}\) components of the right-hand side), then \(W\) is open in \(\RR^{n - m}\) since \(Q\) is open in \(\RR^n\). Define \(\functiondomain{g}{W}{\RR^m}\) to be \(g\pqty{x} = G_2 \pqty{x, 0}\). We may easily check that \(\Sigma \cap V\) is the graph of \(g\), and that \(g\) is \(\contClass{1}\) since \(G_2\) is \(\contClass{1}\). This proves the result as claimed.
 \end{proof}
 
 \subsection{Existence and Uniqueness Theorem for ODEs}
