@@ -57,7 +57,8 @@ This is also known as the \term{Banach Fixed Point Theorem} or the \term{Banach-
     Then this is indeed a contraction map with \(\lambda = \flatfrac{1}{2}\). However, \(f\) has no fixed point in \(\cointv{0}{1}\). Embedding this into \(\RR\), we can see the unique fixed point of \(f\) is \(0\), which is not in the domain of \(f\).
 \end{remark}
 
-\begin{corollary}
+\begin{corollary}[Contraction Mapping Theorem for Iterates]
+    \label{cor:contraction-mapping-iterates}%
     Let \(\pqty{X, d}\) be a non-empty, complete metric space, and suppose \(\functiondomain{f}{X}{X}\). Assume for some \(m\), we have
     \[
         \functiondomain{f^m = \underbrace{f \circ f \circ \cdots \circ f}_{m \text{ times}}}{X}{X}
@@ -195,7 +196,7 @@ This is also known as the \term{Banach Fixed Point Theorem} or the \term{Banach-
     \]
     where we have
     \[
-        \dvOp_x f\pqty{x, y} = \pqty{\pdv{f_i}{x_j}}_{1 \leq i \leq m, 1 \leq j \leq n - m} \qand \dvOp_y f\pqty{x, y} = \pqty{\pdv{f_i}{y_j}}_{1 \leq i, j \leq m}.
+        \dvOp_x f\pqty{x, y} = \pqty{\pdv{f_i}{x_j}}_{\substack{1 \leq i \leq m \\ 1 \leq j \leq n - m}} \qand \dvOp_y f\pqty{x, y} = \pqty{\pdv{f_i}{y_j}}_{\substack{1 \leq i \leq m \\ 1 \leq j \leq m}}.
     \]
 
     Importantly (but still non-trivially), there is the case where \(m = 1\) and \(n = 2\), and we look at maps \(\functiondomain{f}{U}{\RR}\), where \(U \subseteq \RR \times \RR\) is open.
@@ -258,3 +259,110 @@ If we visualise this in the case where \(m = 1\) and \(n = 2\), then we have a c
 \subsection{Existence and Uniqueness Theorem for ODEs}
 
 This is also known as the \term{Picard--Lindel\"of Theorem} or the \term{Cauchy--Lipschitz Theorem}.
+
+Given a function \(\functiondomain{\vb{F}}{\ccintv{a}{b} \times \closure{\oball{\vb{x}_0}{R}}}{\RR^n}\) where \(\oball{\vb{x}_0}{R} \subseteq \RR^n\), we consider solving the ODE system
+\[
+    \dv{\vb{f}}{t} = \vb{F}\pqty{t, \vb{f}\pqty{t}}
+\]
+for all \(t \in \ccintv{a}{b}\), with the initial condition \(\vb{f}\pqty{t_0} = \vb{x}_0\) for some \(t_0 \in \ccintv{a}{b}\) and \(\vb{x}_0 \in \RR^n\) is given.
+
+Suppose \(\vb{f} = \pqty{f_1, \ldots, f_n}\), and \(\vb{F} = \pqty{F_1, \ldots, F_n}\), then the full system looks like
+\begin{align*}
+    \dv{f_1}{t} &= F_1\pqty{t, f_1, \ldots, f_n} \\
+    \dv{f_2}{t} &= F_2\pqty{t, f_1, \ldots, f_n} \\
+    &\vdots \\
+    \dv{f_n}{t} &= F_n\pqty{t, f_1, \ldots, f_n}
+\end{align*}
+we see this is a \term{coupled} system of differential equations, potentially very complicated.
+
+Still we have the following result.
+
+\begin{theorem}[Picard--Lindel\"of Theorem]
+    Let \(\vb{x}_0 \in \RR^n\) and \(R > 0\), and let \(a, b \in \RR\) with \(a < b\). Let \(\functiondomain{\vb{F}}{\ccintv{a}{b} \times \closure{\oball{\vb{x}_0}{R}}}{\RR^n}\) be continuous.
+
+    Suppose there is some \(K > 0\), such that for every \(t \in \ccintv{a}{b}\) and \(\vb{x}, \vb{y} \in \closure{\oball{\vb{x}_0}{R}}\), we have
+    \[
+        \norm{\vb{F}\pqty{t, \vb{x}} - \vb{F}\pqty{t, \vb{y}}} \leq K \norm{\vb{x} - \vb{y}}.
+    \]
+
+    Fix \(t_0 \in \ccintv{a}{b}\). Then:
+    \begin{enumerate}[label=(\roman*)]
+        \item \textbf{Local Solutions.} There exists some \(\epsilon > 0\), and a unique differentiable function \(\functiondomain{\vb{f}}{\ccintv{t_0 - \epsilon}{t_0 + \epsilon} \cap \ccintv{a}{b}}{\closure{\oball{\vb{x}_0}{R}}}\), such that
+        \[
+            \forall t \in \ccintv{t_0 - \epsilon}{t_0 + \epsilon} \cap \ccintv{a}{b}: \dv{\vb{f}}{t} = \vb{F} \pqty{t, \vb{f}\pqty{t}}
+        \]
+        and \(f\pqty{t_0} = \vb{x}_0\).
+
+        \item \textbf{Global Solutions.} If we have the bound
+        \[
+            \sup_{\substack{t \in \ccintv{a}{b} \\ \vb{x} \in \closure{\oball{\vb{x}_0}{R}}}} \norm{\vb{F}\pqty{t, \vb{x}}} < \frac{R}{b - a},
+        \]
+        then there is a unique differentiable function \(\functiondomain{\vb{f}}{\ccintv{a}{b}}{\closure{\oball{\vb{x}_0}{R}}}\), such that
+        \[
+            \forall t \in \ccintv{a}{b}: \dv{\vb{f}}{t} = \vb{F} \pqty{t, \vb{f}\pqty{t}}
+        \]
+        and \(f\pqty{t_0} = \vb{x}_0\).
+    \end{enumerate}
+\end{theorem}
+
+\begin{remark}
+    Since \(\vb{F}\) is continuous and \(\vb{f}\) solve the differential equation, it follows that \(\dv*{\vb{f}}{t}\) is continuous, and hence \(\vb{f} \in \contClass{1}\).
+\end{remark}
+
+\begin{proof}
+    We first show that (ii) \(\implies\) (i). Indeed, take any \(\epsilon\) such that
+    \[
+        2 \epsilon \leq \frac{R}{\sup_{\substack{t \in \ccintv{a}{b} \\ \vb{x} \in \closure{\oball{\vb{x}_0}{R}}}} \norm{\vb{F}\pqty{t, \vb{x}}}}.
+    \]
+
+    If \(\ccintv{a_1}{b_1} = \ccintv{t_0 - \epsilon}{t_0 + \epsilon} \cap \ccintv{a}{b}\), then we have
+    \[
+        \sup_{\substack{t \in \ccintv{a_1}{b_1} \\ \vb{x} \in \closure{\oball{\vb{x}_0}{R}}}} \norm{\vb{F}\pqty{t, \vb{x}}} \leq \sup_{\substack{t \in \ccintv{a}{b} \\ \vb{x} \in \closure{\oball{\vb{x}_0}{R}}}} \norm{\vb{F}\pqty{t, \vb{x}}} \leq \frac{R}{2\epsilon} = \frac{R}{b_1 - a_1}.
+    \]
+
+    Applying (ii) with \(a = a_1\) and \(b = b_1\) gives (i).
+
+    To show (ii), we define a map \(T\) where
+    \[
+        T\pqty{\vb{f}} \pqty{t} = \vb{x}_0 + \int_{t_0}^{t} \vb{F}\pqty{s, \vb{f}\pqty{s}} \dd{s}.
+    \]
+
+    This is defined for any
+    \[
+        \vb{f} \in \contClass{0} \pqty{\ccintv{a}{b}, \closure{\oball{\vb{x}_0}{R}}} = \set{\functiondomain{\vb{f}}{\ccintv{a}{b}}{\closure{\oball{\vb{x}_0}{R}}}}{\vb{f} \text{ is continuous}}.
+    \]
+
+    Take \(X\) with the supremum norm. Then \(X\) is complete, since \(X\) is a closed subset of the complete metric space \(\contClass{0} \pqty{\ccintv{a}{b}, \RR^n}\).
+
+    We note that
+    \begin{align*}
+        \norm{T\pqty{\vb{f}}\pqty{t} - \vb{x}_0} &\leq \norm{\int_{t_0}^{t} \vb{F}\pqty{s, \vb{f}\pqty{s}} \dd{s}} \\
+        &\leq \int_{t_0}^{t} \norm{\vb{F}\pqty{s, \vb{f}\pqty{s}}} \dd{s} \\
+        &\leq \sup_{\substack{t \in \ccintv{a}{b} \\ \vb{x} \in \closure{\oball{\vb{x}_0}{R}}}} \norm{\vb{F}\pqty{t, \vb{x}}} \pqty{b - a} \\
+        &< R,
+    \end{align*}
+    so \(T\) maps \(X\) into itself. We also have for any two \(f_1, f_2 \in X\) and \(t \in \ccintv{a}{b}\), we have
+    \begin{align*}
+        \norm{T\pqty{\vb{f}_1} \pqty{t} - T\pqty{\vb{f}_2} \pqty{t}} &\leq \int_{t_0}^{t} \norm{\vb{F}\pqty{s, \vb{f}_1\pqty{s}} - \vb{F}\pqty{s, \vb{f}_2\pqty{s}}} \dd{s} \\
+        &\leq k \pqty{b - a} \sup_{t \in \ccintv{a}{b}} \norm{\vb{f}_1\pqty{t} - \vb{f}_2\pqty{t}}.
+    \end{align*}
+
+    So in other words,
+    \[
+        \sup_{t \in \ccintv{a}{b}} \norm{T\pqty{\vb{f}_1} \pqty{t} - T\pqty{\vb{f}_2} \pqty{t}} \leq k \pqty{b - a} \sup_{t \in \ccintv{a}{b}} \norm{\vb{f}_1\pqty{t} - \vb{f}_2\pqty{t}}.
+    \]
+
+    This is almost the contraction condition, and all we need to show is that \(k \pqty{b - a} < 1\) for \autoref{thm:contraction-mapping} (Contraction Mapping Theorem) to apply, in which we get a unique fixed point \(\vb{f} \in X\) such that \(T\pqty{\vb{f}} = \vb{f}\). This is equivalent to saying that \(\vb{f}\) is a solution to the ODE system.
+
+    If this inequality is not the case, i.e., if \(k \pqty{b - a} \geq 1\), we use \autoref{cor:contraction-mapping-iterates}, with the following fact: we claim that for any integer \(m \geq 1\), for all \(t \in \ccintv{a}{b}\), we have
+    \[
+        \norm{T^m \pqty{\vb{f}_1} \pqty{t} - T^m \pqty{\vb{f}_2} \pqty{t}} \leq \frac{\pqty{t - t_0}^m k^m}{m!} \norm{\vb{f}_1 - \vb{f}_2}
+    \]
+    and we may check this by induction. Then, we have
+    \[
+        \norm{T^m \pqty{\vb{f}_1} - T^m \pqty{\vb{f}_2}} \leq \frac{\pqty{b - a}^m k^m}{m!} \norm{\vb{f}_1 - \vb{f}_2}
+    \]
+    for all \(\vb{f}_1, \vb{f}_2 \in X\).
+    
+    We then choose \(m\) large enough such that the constant \(\flatfrac{\pqty{b - a}^m k^m}{m!} < 1\). Then \(T^m\) is a contraction, and by \autoref{cor:contraction-mapping-iterates}, we have a unique fixed point of \(T\), which is the solution to the ODE system.
+\end{proof}
