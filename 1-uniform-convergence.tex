@@ -51,7 +51,7 @@ We would like to deduce properties such as continuity, differentiability, and in
         \end{cases}
     \]
 
-    Note that \(f_n\) is integrable for all \(n \in \NN\), since it is continuous apart from points in \(\set{q_1, q_2, \ldots. q_n}\).
+    Note that \(f_n\) is integrable for all \(n \in \NN\), since it is continuous apart from the points in \(\set{q_1, q_2, \ldots, q_n}\).
     
     However, the pointwise limit of \(\pqty{f_n}\) is
     \[
@@ -60,7 +60,7 @@ We would like to deduce properties such as continuity, differentiability, and in
     which is not integrable.
 \end{example}
 
-A natural question that continues from integrability, is that if \(f_n\) is integrable for all \(n \in \NN\), does it follow that their pointwise limit \(f\), given integrable, integrates to the limit of the integrals?
+A natural question following from integrability is whether, if \(f_n\) is integrable for all \(n \in \NN\), their pointwise limit \(f\), when integrable, integrates to the limit of the integrals.
 
 \begin{figure}[ht!]
     \centering
@@ -80,7 +80,7 @@ A natural question that continues from integrability, is that if \(f_n\) is inte
         \end{cases}
     \]
 
-    Then clearly its pointwise limit is identically zero, since the triangle eventually moves to the left of any \(x\), however small (apart from \(x = 0\) which is identically zero), and hence
+    Then clearly its pointwise limit is identically zero, since the triangle moves away from any fixed \(x > 0\) (and is also zero at \(x = 0\)), and hence
     \[
         \int_{0}^{1} f\pqty{x} \dd{x} = 0.
     \]
@@ -233,7 +233,7 @@ Similarly to Cauchy sequences of real numbers, we can define a notion of Cauchy 
         &< 2\epsilon + \abs{f_N\pqty{y} - f_N\pqty{x}}.
     \end{align*}
 
-    Take \(x = x_0\). If \(f_N\pqty{x}\) is continuous at \(x_0\), then for sufficiently small \(\delta = \delta\pqty{x_0, epsilon} > 0\), such that for all \(\abs{y - x_0 < \delta}\), we have
+    Take \(x = x_0\). If \(f_N\) is continuous at \(x_0\), then for sufficiently small \(\delta = \delta\pqty{x_0, \epsilon} > 0\), such that for all \(\abs{y - x_0} < \delta\), we have
     \[
         \abs{f_N\pqty{y} - f_N\pqty{x_0}} < \epsilon,
     \]
@@ -248,7 +248,7 @@ Applying this to all \(x_0 \in \ccintv{a}{b}\) gives the following result.
 
 \begin{corollary}[Uniform Convergence preserves Continuity]
     \label{cor:uniform-convergence-preserves-continuity}%
-    Let \(\functiondomain{f_n, f}{\ccintv{a}{b}}{\RR}\) and \(f_n \to f\) uniformly. Suppose that, \(f_n\) is continuous on \(\ccintv{a}{b}\) for all \(n\). Then \(f\) is continuous on \(\ccintv{a}{b}\).
+    Let \(\functiondomain{f_n, f}{\ccintv{a}{b}}{\RR}\) and \(f_n \to f\) uniformly. Suppose that \(f_n\) is continuous on \(\ccintv{a}{b}\) for all \(n\). Then \(f\) is continuous on \(\ccintv{a}{b}\).
 \end{corollary}
 
 Recall from \textit{IA Analysis I} that \(\contClass{}\pqty{\ccintv{a}{b}}\) denotes the space of functions continuous on \(\ccintv{a}{b}\). Back in \textit{IA Analysis I}, recall that restricting to \(\QQ\) does \emph{not} preserve completeness of \(\RR\), since there are rational Cauchy sequences that do not converge in \(\QQ\). However, this space above is complete when we talk about uniform convergence (i.e. measuring `distance' using the supremum).
@@ -444,7 +444,7 @@ Differentiation, however, is a subtle matter, and uniform convergence does not n
     and by continuity of \(g\), \(f\) is differentiable with \(f' = g\).
 \end{proof}
 
-The following proposition is very direct consequences from the definition of uniform convergence, and is left as an exercise to the reader.
+The following proposition is a direct consequence of the definition of uniform convergence, and is left as an exercise to the reader.
 
 \begin{proposition}[Algebra of Uniform Convergence]
     Let \(\functiondomain{f_n, g_n}{E}{\RR}\) for \(n \in \NN\).
@@ -456,7 +456,7 @@ The following proposition is very direct consequences from the definition of uni
 
 \begin{examples}[Non-Bounded Function Multiplied by Uniformly Convergent Sequence]
     \begin{itemize}
-        \item Let \(\functiondomain{f_n, h}{\RR}{\RR}\) with \(f_n \pqty{x} = \frac{1}{n}\), so \(f_n \to 0\)uniformly on \(\RR\).
+        \item Let \(\functiondomain{f_n, h}{\RR}{\RR}\) with \(f_n \pqty{x} = \frac{1}{n}\), so \(f_n \to 0\) uniformly on \(\RR\).
 
         But if \(h\pqty{x} = x\), then \(\pqty{h f_n} \pqty{x} = \frac{x}{n}\) only converges pointwise to \(0\) on \(\RR\), but not uniformly.
 
@@ -497,7 +497,7 @@ Recall for real-number series, absolute convergence implies convergence. This ex
 \end{proposition}
 
 \begin{proof}
-    Let \(f_N \pqty{x} = \sum_{j = 1}^{n} g_i \pqty{x}\). For \(n > m\), we have
+    Let \(f_n \pqty{x} = \sum_{j = 1}^{n} g_j \pqty{x}\). For \(n > m\), we have
     \[
         f_n \pqty{x} - f_m \pqty{x} = \sum_{j = m + 1}^{n} g_j \pqty{x},
     \]
@@ -533,9 +533,9 @@ Recall for real-number series, absolute convergence implies convergence. This ex
 
     Taking the supremum over \(\oointv{0}{1}\), this is at least
     \[
-        \sup_{x \in \oointv{0}{1}} \pqty{\sum_{j = 1}^{n} \abs{\frac{\pqty{-1}^j}{j} x^j} - \sum_{j = 1}^{m} \abs{\frac{\pqty{-1}^j}{j} x^j}} \geq \sum_{j = n + 1}^{m} \frac{1}{j}
+        \sup_{x \in \oointv{0}{1}} \pqty{\sum_{j = 1}^{n} \abs{\frac{\pqty{-1}^j}{j} x^j} - \sum_{j = 1}^{m} \abs{\frac{\pqty{-1}^j}{j} x^j}} \geq \sum_{j = m + 1}^{n} \frac{1}{j}
     \]
-    but this goes to infinity as \(n \to \infty\), for any fixed \(m\).
+    but this does not go to zero as \(m, n \to \infty\).
 \end{example}
 
 We have the following simple but very useful criterion for absolute uniform convergence.
@@ -552,7 +552,7 @@ We have the following simple but very useful criterion for absolute uniform conv
 \begin{proof}
     Taking the differences of the partial absolute series, we have
     \[
-        \sum_{j = 1}^{n} \abs{g_j \pqty{x}} - \sum_{j = 1}^{m} \abs{h_j \pqty{x}} = \sum_{j = m + 1}^{n} \abs{g_j \pqty{x}} \leq \sum_{j = m + 1}^{n} M_j = \sum_{j = 1}^{n} M_j - \sum_{j = 1}^{m} M_j,
+        \sum_{j = 1}^{n} \abs{g_j \pqty{x}} - \sum_{j = 1}^{m} \abs{g_j \pqty{x}} = \sum_{j = m + 1}^{n} \abs{g_j \pqty{x}} \leq \sum_{j = m + 1}^{n} M_j = \sum_{j = 1}^{n} M_j - \sum_{j = 1}^{m} M_j,
     \]
     and hence the supremum
     \[
@@ -586,7 +586,7 @@ We have the following simple but very useful criterion for absolute uniform conv
 \begin{proof}
     The first part of the theorem is in \textit{IA Analysis I}. For any \(r\) with \(0 < r < R\), by the first part, we know that the series converges absolutely when \(x = a + r\), i.e., the series \(\sum_{n = 0}^{\infty} \abs{c_n} r^n\) converges. It follows that for any \(\abs{x - a} \leq r\), we may bound the terms by
     \[
-        \abs{c_n \pqty{x - a}^n} \leq \abs{c_n} \abs{x - a}^{n} \leq \abs{c_N} r^n
+        \abs{c_n \pqty{x - a}^n} \leq \abs{c_n} \abs{x - a}^{n} \leq \abs{c_n} r^n
     \]
     so by the \autoref{thm:weierstrass-m-test} (Weierstrass M-test) with \(M_n = \abs{c_n} r^n\), the series converges absolutely uniformly on \(\abs{x - a} \leq r\). The rest of the theorem follows from \autoref{cor:uniform-convergence-preserves-continuity} (Uniform Convergence preserves Continuity).
 \end{proof}
@@ -654,7 +654,7 @@ In other words, \autoref{thm:radius-of-convergence} (Radius of Convergence) show
     \]
     for \(k = 0, 1, \ldots\): if we know the function \(f\) defined by a power series, in an arbitrary small interval (neighbourhood) around \(a\), then it allows us to compute all the derivatives of \(f\) at \(a\), and hence the function in the whole radius of convergence.
 
-    In other words, if we have another power series \(\sum_{k = 0}^{\infty} d_n \pqty{x - a}^n\) is another power series with radius of convergence \(R_1 > 0\), defining the function \(g\), and \(g = f\) in some interval (neighbourhood) around \(a\), then \(R_1 = R\) and \(g = f\) everywhere for \(\abs{x - a} < R\), i.e., \(f\) has the ``unique continuation'' property.
+    In other words, if another power series \(\sum_{k = 0}^{\infty} d_k \pqty{x - a}^k\), with radius of convergence \(R_1 > 0\), defines the function \(g\), and \(g = f\) in some interval (neighbourhood) around \(a\), then \(R_1 = R\) and \(g = f\) everywhere for \(\abs{x - a} < R\), i.e., \(f\) has the ``unique continuation'' property.
 \end{remark}
 
 \begin{definition}[Analytic Functions]

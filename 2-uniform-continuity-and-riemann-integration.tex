@@ -63,7 +63,7 @@ It follows directly from the definition that uniform continuity implies continui
     \]
     so we also have \(y_{n_k} \to x\).
 
-    So by sequential continuity, \(f\pqty{x_{n_k}}, f\pqty{y_{n_k}} \to f\pqty{x}\), but this contradicts with \(\abs{f\pqty{x_n}  f\pqty{y_n}} > \epsilon\).
+    So by sequential continuity, \(f\pqty{x_{n_k}}, f\pqty{y_{n_k}} \to f\pqty{x}\), but this contradicts \(\abs{f\pqty{x_n} - f\pqty{y_n}} \geq \epsilon\).
 \end{proof}
 
 \subsection{Riemann Integration}
@@ -153,7 +153,7 @@ Also recall the following theorem.
 
     For \(j \notin J\), we have \(\sup_{I_j} f - \inf_{I_j} f \geq \delta\pqty{\epsilon}\), so we will need to bound the remaining part of the sum using some alternative method. We have
     \[
-        \sum_{j \in J} \pqty{a_{j + 1} - a_j} \pqty{\sup_{I_j} f - \inf_{I_j} f} \leq 2 \sup_{\ccintv{a}{b}} \abs{g} \sum_{j \notin J} \pqty{a_{j + 1} - a_j}.
+        \sum_{j \notin J} \pqty{a_{j + 1} - a_j} \pqty{\sup_{I_j} \pqty{g \circ f} - \inf_{I_j} \pqty{g \circ f}} \leq 2 \sup_{\ccintv{A}{B}} \abs{g} \sum_{j \notin J} \pqty{a_{j + 1} - a_j}.
         \eqno{(2)}
     \]
 
@@ -188,7 +188,7 @@ We return to the discussion of uniform convergence and integrability.
 \end{theorem}
 
 \begin{proof}
-    Since \(f_n \to f\) uniformly. Then for some \(N \in \NN\), we have a bound of
+    Since \(f_n \to f\) uniformly, for some \(N \in \NN\), we have
     \[
         \sup \abs{f_n - f} < 1
     \]
@@ -228,7 +228,7 @@ We further study conditions for Riemann integrability.
 Clearly, a bounded, integrable function \(\functiondomain{f}{\ccintv{a}{b}}{\RR}\) need not be continuous everywhere. Let \(\mathcal{D}_f\) be the set of points of discontinuity of \(f\). How large does the set \(\mathcal{D}_f\) need to be for \(f\) to be non-integrable? We have the following result.
 
 \begin{definition}[Null Set]
-    A subset \(\mathcal{D} \subseteq \RR\) is said to be a \term{null set} (or a set of \term{Lebesgue meausure zero}), if for all \(\epsilon > 0\), there is a countable collection of open intervals \(I_j = \oointv{a_j}{b_j}\) such that
+    A subset \(\mathcal{D} \subseteq \RR\) is said to be a \term{null set} (or a set of \term{Lebesgue measure zero}), if for all \(\epsilon > 0\), there is a countable collection of open intervals \(I_j = \oointv{a_j}{b_j}\) such that
     \[
         \mathcal{D} \subset \bigcup_{j = 1}^{\infty} I_j, \qand \sum_{j = 1}^{\infty} \pqty{b_j - a_j} < \epsilon.
     \]

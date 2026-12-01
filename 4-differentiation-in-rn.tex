@@ -14,7 +14,7 @@ First, we need the following definition of limit.
 \end{definition}
 
 \begin{remark}
-    We do not assume that \(a \in E\) (i.e. whether \(f\) is defined at \(E\), or if so, the value of \(f\) at \(E\), does not matter).
+    We do not assume that \(a \in E\) (i.e. whether \(f\) is defined at \(a\), or, if so, the value of \(f\) at \(a\), does not matter).
 \end{remark}
 
 How should we define differentiability in \(\RR^n\), say a real-value function \(\functiondomain{f}{\RR^n}{\RR}\), or perhaps, \(\functiondomain{f}{\RR^n}{\RR^m}\) at a point \(x \in \RR^n\)? We want to come up with a definition that is consistent with the one-dimensional case of \(n = 1\), a function \(\functiondomain{f}{\RR}{\RR}\) is \term{differentiable} at \(x \in \RR\) if the limit
@@ -40,7 +40,7 @@ and since this limit takes a value of \(0\), there is nothing stopping us from t
 \[
     \lim_{\vb{h} \to \vb{0}} \frac{f\pqty{x + \vb{h}} - f\pqty{x} - A\vb{h}}{\abs{\vb{h}}} = 0.
 \]
-for some real number \(A \in \RR\), which would be the value of the derivative  But now, this definition can be simply generalised to a higher dimensional case.
+for some real number \(A \in \RR\), which would be the value of the derivative. This definition can now be generalised to the higher-dimensional case.
 
 \begin{definition}[Differentiability in \(\RR^n\)]
     Let \(U \subseteq \RR^n\) be an open set, and let \(\functiondomain{f}{U}{\RR^m}\), and take \(a \in U\). We say that \(f\) is \term{differentiable at \(a\)} if there exists a linear map \(A \in \linearmap\pqty{\RR^n, \RR^m}\) such that
@@ -52,7 +52,7 @@ for some real number \(A \in \RR\), which would be the value of the derivative  
 \end{definition}
 
 \begin{remark}
-    We require \(U\) to be open, so that when \(a \in U\), there is \(r > 0\) such that \(\oball{x}{r} \subseteq U\), so \(a + h \in U\) for \(h\) with sufficiently small norm.
+    We require \(U\) to be open, so that when \(a \in U\), there is \(r > 0\) such that \(\oball{a}{r} \subseteq U\), so \(a + h \in U\) for \(h\) with sufficiently small norm.
 \end{remark}
 
 \begin{proposition}[Properties of Derivatives]
@@ -201,7 +201,7 @@ None of the converse implications hold in general, and interestingly, even the e
 
     Then we may check \(\pdv{f}{x} \pqty{0, 0} = \pdv{f}{y} \pqty{0, 0} = 0\), but take \(\vb{u} = \pqty{1, 1}\), we have
     \[
-        \lim_{t \to 0} \frac{f \pqty{x + t \vb{u}} - f\pqty{x}}{t} = \lim_{t \to 0} \frac{1}{t}
+        \lim_{t \to 0} \frac{f \pqty{t \vb{u}} - f\pqty{0, 0}}{t} = \lim_{t \to 0} \frac{1}{t}
     \]
     does not exist. In particular, the function \(f\) is not even continuous at \(\pqty{0, 0}\).
 \end{example}
@@ -283,19 +283,19 @@ None of the converse implications hold in general, and interestingly, even the e
 
     For \(\vb{h} = \pmqty{h_1 & \cdots & h_n}\), we have
     \begin{align*}
-        f\pqty{x + \vb{h}} - f\pqty{x} &= f\pqty{x + h_1 \vb{e}_1 + \cdots + h_n \vb{e}_n} - f\pqty{x} \\
+        f\pqty{a + \vb{h}} - f\pqty{a} &= f\pqty{a + h_1 \vb{e}_1 + \cdots + h_n \vb{e}_n} - f\pqty{a} \\
         &= \pqty{f\pqty{a + h_1 \vb{e}_1} - f\pqty{a}} \\
         &\phantom{=} \qquad + \sum_{j = 2}^{n} \pqty{f\pqty{a + h_1 \vb{e}_1 + \cdots + h_{j - 1} \vb{e}_{j - 1} + h_j \vb{e}_j} - f\pqty{a + h_1 \vb{e}_1 + \cdots + h_{j - 1} \vb{e}_{j - 1}}}.
     \end{align*}
 
     Applying the Mean Value Theorem to each of the functions
     \[
-        g_j\pqty{t} = f\pqty{a + h_1 \vb{e}_1 + \cdots + h_{j - 1} \vb{e}_{j - 1} + t \vb{e}_j}, \quad t \in \ccintv{0}{1},
+        g_j\pqty{t} = f\pqty{a + h_1 \vb{e}_1 + \cdots + h_{j - 1} \vb{e}_{j - 1} + t \vb{e}_j}, \quad t \in \ccintv{0}{h_j},
     \]
     we have for some \(\theta_j \in \oointv{0}{1}\),
     \begin{align*}
-        f\pqty{x + \vb{h}} - f\pqty{x} &= \sum_{i = 1}^{n} h_j \dvOp_j f\pqty{a + h_1 \vb{e}_1 + \cdots + h_{j - 1} \vb{e}_{j - 1} + \theta_j h_j \vb{e}_j} \\
-        &= \sum_{i = 1}^{n} h_j \dvOp_j f\pqty{a} + \sum_{j = 1}^{n} h_j \pqty{\dvOp_j f\pqty{a + h_1 \vb{e}_1 + \cdots + h_{j - 1} \vb{e}_{j - 1} + \theta_j h_j \vb{e}_j} - \dvOp_j f\pqty{a}}.
+        f\pqty{a + \vb{h}} - f\pqty{a} &= \sum_{j = 1}^{n} h_j \dvOp_j f\pqty{a + h_1 \vb{e}_1 + \cdots + h_{j - 1} \vb{e}_{j - 1} + \theta_j h_j \vb{e}_j} \\
+        &= \sum_{j = 1}^{n} h_j \dvOp_j f\pqty{a} + \sum_{j = 1}^{n} h_j \pqty{\dvOp_j f\pqty{a + h_1 \vb{e}_1 + \cdots + h_{j - 1} \vb{e}_{j - 1} + \theta_j h_j \vb{e}_j} - \dvOp_j f\pqty{a}}.
     \end{align*}
 
     By continuity of the partial derivatives, for all \(j = 1, \ldots, n\), we have
@@ -304,7 +304,7 @@ None of the converse implications hold in general, and interestingly, even the e
     \]
     as \(\vb{h} \to \vb{0}\). So we have
     \[
-        f\pqty{a + \vb{h}} - f\pqty{a} = \dvOp f\pqty{x} \vb{h} + \littleO\pqty{\vb{h}},
+        f\pqty{a + \vb{h}} - f\pqty{a} = \dvOp f\pqty{a} \vb{h} + \littleO\pqty{\vb{h}},
     \]
     and hence \(f\) is differentiable at \(a\), as desired.
 \end{proof}
@@ -378,7 +378,7 @@ Because of the compatibility between the operator norm and the Euclidean norm, t
     \label{thm:chain-rule}%
     Let \(U \subseteq \RR^n\) be open, \(\functiondomain{f}{U}{\RR^m}\), and let \(V \subseteq \RR^m\) be open, with \(f\pqty{U} \subseteq V\), and let \(\functiondomain{g}{V}{\RR^p}\).
     
-    Let \(a \in U\). Suppose that \(f\) is differentiable at \(a\), and \(g\) is differentiable at \(f\pqty{A}\).
+    Let \(a \in U\). Suppose that \(f\) is differentiable at \(a\), and \(g\) is differentiable at \(f\pqty{a}\).
 
     Then the composition \(\functiondomain{g \circ f}{U}{\RR^p}\) is differentiable at \(a\), and we have
     \[
@@ -387,7 +387,7 @@ Because of the compatibility between the operator norm and the Euclidean norm, t
 \end{theorem}
 
 \begin{proof}
-    Let \(A = \dvOp f\pqty{a}\), and \(B = \dvOp g\pqty{f\pqty{a}}\). Then we have, by before, that
+    Let \(A = \dvOp f\pqty{a}\), and \(B = \dvOp g\pqty{f\pqty{a}}\). Then we have, as before, that
     \begin{align*}
         f\pqty{a + \vb{h}} &= f\pqty{a} + A \vb{h} + \littleO\pqty{\vb{h}}, && \qfor \vb{h} \to \vb{0}, \vb{h} \in \RR^n \\
         g\pqty{f\pqty{a} + \vb{k}} &= g\pqty{f\pqty{a}} + B \vb{k} + \littleO\pqty{\vb{k}}, && \qfor \vb{k} \to \vb{0}, \vb{k} \in \RR^m \\
@@ -532,7 +532,7 @@ However, we do have mean value inequalities.
 \begin{proof}
     Assume, without loss of generality, \(m = 1\), by \autoref{prop:properties-of-derivatives} (iii). Let \(a, b \in U\), and let \(\functiondomain{\gamma}{\ccintv{0}{1}}{U}\) be a path connecting \(a\) and \(b\). Let \(\functiondomain{g}{\ccintv{0}{1}}{\RR}\) be defined by \(g\pqty{t} = f\pqty{\gamma\pqty{t}}\). Note \(g\) might not be differentiable, since \(\gamma\) is only required to be continuous.
 
-    For any \(s \in \ccintv{0}{1}\), there is \(\epsilon > 0\), such that \(\oball{\gamma\pqty{t}}{\epsilon} \subseteq U\), since \(U\) is open. Then, by continuity of \(\gamma\), there is some \(\delta > 0\) such that \(\gamma\pqty{\oointv{s - \delta}{s + \delta}} \subseteq \oball{\gamma\pqty{s}}{\epsilon} \subseteq U\). By \autoref{thm:mean-value-inequality-balls}, \(f\) is constant on the ball \(\oball{\gamma\pqty{s}}{\epsilon}\), and hence \(g\) is constant on \(\oointv{s - \delta}{s + \delta}\).
+    For any \(s \in \ccintv{0}{1}\), there is \(\epsilon > 0\), such that \(\oball{\gamma\pqty{s}}{\epsilon} \subseteq U\), since \(U\) is open. Then, by continuity of \(\gamma\), there is some \(\delta > 0\) such that \(\gamma\pqty{\oointv{s - \delta}{s + \delta}} \subseteq \oball{\gamma\pqty{s}}{\epsilon} \subseteq U\). By \autoref{thm:mean-value-inequality-balls}, \(f\) is constant on the ball \(\oball{\gamma\pqty{s}}{\epsilon}\), and hence \(g\) is constant on \(\oointv{s - \delta}{s + \delta}\).
 
     Hence in particular, \(g\) is differentiable on \(\oointv{s - \delta}{s + \delta}\), and \(g'\pqty{s} = 0\). Since \(s\) is arbitrary, \(g\) is constant, and hence \(f\pqty{a} = g\pqty{0} = g\pqty{1} = f\pqty{b}\), as desired.
 \end{proof}
@@ -548,9 +548,9 @@ This theorem is false if we drop the path-connectedness assumption. For example,
 \subsection{The Second Derivative}
 
 \begin{definition}[\(\contClass{1}\) and \(\contClass{2}\) Functions]
-    A function \(\functiondomain{f}{U}{\RR}\) with \(U \subseteq \RR^n\) open is said to be \term{\(\contClass{1}\) on \(U\)}, if all partial derivative \(\dvOp_j f = \pdv*{f}{x_h}\) for \(1 \leq j \leq n\) exist and are continuous on \(U\). The set \term{\(\contClass{1}\pqty{U}\)} is the set of all \(\contClass{1}\) functions on \(U\).
+    A function \(\functiondomain{f}{U}{\RR}\) with \(U \subseteq \RR^n\) open is said to be \term{\(\contClass{1}\) on \(U\)}, if all partial derivatives \(\dvOp_j f = \pdv*{f}{x_j}\) for \(1 \leq j \leq n\) exist and are continuous on \(U\). The set \term{\(\contClass{1}\pqty{U}\)} is the set of all \(\contClass{1}\) functions on \(U\).
 
-    Similarly, a function \(\functiondomain{f}{U}{\RR}\) is said to be \term{\(\contClass{2}\) on \(U\)}, if all partial derivative \(\dvOp_j f = \pdv*{f}{x_h}\) for \(1 \leq j \leq n\) exist and are \(\contClass{1}\) on \(U\); i.e., the \term{second-order partial derivatives}
+    Similarly, a function \(\functiondomain{f}{U}{\RR}\) is said to be \term{\(\contClass{2}\) on \(U\)}, if all first partial derivatives \(\dvOp_j f = \pdv*{f}{x_j}\) for \(1 \leq j \leq n\) exist and are \(\contClass{1}\) on \(U\); i.e., the \term{second-order partial derivatives}
     \[
         \dvOp_{ij} f = \dvOp_i \dvOp_j f = \pdv{f}{x_i}{x_j}
     \]
@@ -630,7 +630,7 @@ then it has an associated map
 \]
 defined by \(\Phi\pqty{\vb{u}, \vb{v}} = \phi\pqty{\vb{u}}\pqty{\vb{v}} \in \RR^m\). Conversely, if \(\functiondomain{\Phi}{\RR^l \times \RR^n}{\RR^m}\) is a bilinear map, then we may define \(\functiondomain{\phi}{\RR^l}{\linearmap\pqty{\RR^n, \RR^m}}\) by \(\phi\pqty{\vb{u}} = \pqty{\vb{v} \mapsto \Phi\pqty{\vb{u}, \vb{v}}}\).
 
-This is a nicer way to see this second derivative, and what we seen before about commuting second derivatives is saying that this bilinear map is symmetric.
+This is a nicer way to see the second derivative, and what we saw earlier about commuting second derivatives says that this bilinear map is symmetric.
 
 \begin{definition}[Second Derivative]
     Suppose \(\functiondomain{f}{U}{\RR^m}\) is differentiable at every \(x \in U\), where \(U \subseteq \RR^n\) is open. If \(\dvOp f\) is differentiable at some \(a \in U\), then we define the \term{second derivative} of \(f\) at \(a\) to be the unique bilinear map \(\functiondomain{\dvOp^2 f\pqty{a}}{\RR^n \times \RR^n}{\RR^m}\) satisfying
@@ -722,7 +722,7 @@ where \(A = \pqty{\pdv*{f}{x_i}{x_j}\pqty{a}}_{1 \leq i, j \leq n}\) is the \ter
     Let \(\functiondomain{f}{U}{\RR}\) be \(\contClass{2}\) with \(U \subseteq \RR^n\) open. Let \(a \in U\). Then
     \begin{enumerate}[label=(\alph*)]
         \item \textbf{Second-Order Taylor Expansion with Peano Remainder.} \(f\pqty{x + \vb{h}} = f\pqty{a} + \dvOp f\pqty{a} \pqty{\vb{h}} + \frac{1}{2} \dvOp^2 f\pqty{a}\pqty{\vb{h}, \vb{h}} + E\pqty{\vb{h}}\), where \(E\pqty{\vb{h}} = \littleO\pqty{\norm{\vb{h}}^2}\) as \(\vb{h} \to \vb{0}\).
-        \item \textbf{Definiteness and Critical Points characterises Minimum/Maximum.} Let \(x = a\) be a critical point of \(f\), and let \(H_{f, a}\pqty{\vb{h}} = \dvOp^2 f\pqty{a}\pqty{\vb{h}, \vb{h}}\) be the Hessian form of \(f\) at \(a\). Then
+        \item \textbf{Definiteness and Critical Points Characterise Minimum/Maximum.} Let \(a\) be a critical point of \(f\), and let \(H_{f, a}\pqty{\vb{h}} = \dvOp^2 f\pqty{a}\pqty{\vb{h}, \vb{h}}\) be the Hessian form of \(f\) at \(a\). Then
         
         \begin{enumerate}[label=(\roman*)]
             \item If \(H_{f, a}\) is positive definite, then \(f\) has a strict local minimum at \(a\).
@@ -818,5 +818,5 @@ where \(A = \pqty{\pdv*{f}{x_i}{x_j}\pqty{a}}_{1 \leq i, j \leq n}\) is the \ter
 \end{proof}
 
 \begin{remark}
-    Positive/Negative-definiteness of the HEssian form \(H_{f, a} \pqty{\vb{h}} = \dvOp^2 f\pqty{a}\pqty{\vb{h}, \vb{h}}\) is equivalent to that the eigenvalues of the symmetric matrix \(\pqty{\pdv*{f}{x_i}{x_j}\pqty{a}}_{1 \leq i, j \leq n}\) are all positive/negative. This matrix is known as the \term{Hessian matrix} of \(f\) at \(a\).
+    Positive/Negative-definiteness of the Hessian form \(H_{f, a} \pqty{\vb{h}} = \dvOp^2 f\pqty{a}\pqty{\vb{h}, \vb{h}}\) is equivalent to all eigenvalues of the symmetric matrix \(\pqty{\pdv*{f}{x_i}{x_j}\pqty{a}}_{1 \leq i, j \leq n}\) being positive/negative. This matrix is known as the \term{Hessian matrix} of \(f\) at \(a\).
 \end{remark}

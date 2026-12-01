@@ -2,7 +2,7 @@
 \subsection{Contraction Mapping Theorem}
 
 \begin{definition}[Contraction Map]
-    Let \(\pqty{X, d}\) be a metric space. A mapping \(\functiondomain{f}{X}{X}\) is a \term{contraction map}, if there is some \(0 \leq \lambda < 1\), such that
+    Let \(\pqty{X, d}\) be a metric space. A mapping \(\functiondomain{f}{X}{X}\) is a \term{contraction map} if there is some \(0 \leq \lambda < 1\) such that
     \[
         \forall x, y \in X: d\pqty{f\pqty{x}, f\pqty{y}} \leq \lambda d\pqty{x, y}.
     \]
@@ -35,7 +35,7 @@ This is also known as the \term{Banach Fixed Point Theorem} or the \term{Banach-
     \end{align*}
     for all \(n \geq 1\). So for any \(m > n\), we have
     \begin{align}
-        d\pqty{x_{n + 1}, x_n} &\leq \sum_{j = n}^{m - 1} d\pqty{x_{j + 1}, x_j} \\
+        d\pqty{x_m, x_n} &\leq \sum_{j = n}^{m - 1} d\pqty{x_{j + 1}, x_j} \\
         &\leq \sum_{j = n}^{m - 1} \lambda^j d\pqty{x_1, x_0} \\
         &\leq \sum_{j = n}^{\infty} \lambda^j d\pqty{x_1, x_0} \\
         &= \frac{\lambda^n}{1 - \lambda} d\pqty{x_1, x_0}.
@@ -51,15 +51,15 @@ This is also known as the \term{Banach Fixed Point Theorem} or the \term{Banach-
 \begin{remark}
     The completeness of \(X\) is necessary. Consider a simple example
     \[
-        \function{f}{\cointv{0}{1}}{\cointv{0}{1}}{x}{\flatfrac{x}{2}.}
+        \function{f}{\ocintv{0}{1}}{\ocintv{0}{1}}{x}{\flatfrac{x}{2}.}
     \]
 
-    Then this is indeed a contraction map with \(\lambda = \flatfrac{1}{2}\). However, \(f\) has no fixed point in \(\cointv{0}{1}\). Embedding this into \(\RR\), we can see the unique fixed point of \(f\) is \(0\), which is not in the domain of \(f\).
+    Then this is indeed a contraction map with \(\lambda = \flatfrac{1}{2}\). However, \(f\) has no fixed point in \(\ocintv{0}{1}\). Embedding this into \(\RR\), we can see that the unique fixed point of \(f\) is \(0\), which is not in the domain of \(f\).
 \end{remark}
 
 \begin{corollary}[Contraction Mapping Theorem for Iterates]
     \label{cor:contraction-mapping-iterates}%
-    Let \(\pqty{X, d}\) be a non-empty, complete metric space, and suppose \(\functiondomain{f}{X}{X}\). Assume for some \(m\), we have
+    Let \(\pqty{X, d}\) be a non-empty, complete metric space, and suppose \(\functiondomain{f}{X}{X}\). Assume that for some positive integer \(m\), we have
     \[
         \functiondomain{f^m = \underbrace{f \circ f \circ \cdots \circ f}_{m \text{ times}}}{X}{X}
     \]
@@ -80,13 +80,13 @@ This is also known as the \term{Banach Fixed Point Theorem} or the \term{Banach-
 
 \begin{theorem}[Inverse Function Theorem]
     \label{thm:inverse-function-thm}%
-    Let \(U \subseteq \RR^n\) be open, and left \(\functiondomain{f}{U}{\RR^n}\) be a \(\contClass{1}\) function (i.e., that the first partial derivatives of \(f\) exist and are continuous). Let \(a \in U\), and suppose that the derivative \(\functiondomain{\dvOp f\pqty{a}}{\RR^n}{\RR^n}\) is invertible. Then there exists an open set \(V \subseteq U\) containing \(a \in V\), and an open set \(W \subseteq \RR^n\) containing \(f\pqty{a} \in W\), such that the restriction \(\functiondomain{\rightbar{f}_V}{V}{W}\) is a \term{diffeomorphism}, that is, \(\rightbar{f}_V\) is bijective, and both \(\rightbar{f}_V\) and its inverse \(\functiondomain{\rightbar{f}_V^{-1}}{W}{V}\) are \(\contClass{1}\).
+    Let \(U \subseteq \RR^n\) be open, and let \(\functiondomain{f}{U}{\RR^n}\) be a \(\contClass{1}\) function (i.e. the first partial derivatives of \(f\) exist and are continuous). Let \(a \in U\), and suppose that the derivative \(\functiondomain{\dvOp f\pqty{a}}{\RR^n}{\RR^n}\) is invertible. Then there exists an open set \(V \subseteq U\) containing \(a\), and an open set \(W \subseteq \RR^n\) containing \(f\pqty{a}\), such that the restriction \(\functiondomain{\rightbar{f}_V}{V}{W}\) is a \term{diffeomorphism}, that is, \(\rightbar{f}_V\) is bijective, and both \(\rightbar{f}_V\) and its inverse \(\functiondomain{\rightbar{f}_V^{-1}}{W}{V}\) are \(\contClass{1}\).
 \end{theorem}
 
 \begin{remarks}
     \begin{itemize}
-        \item The theorem says for a \(\contClass{1}\) map \(\functiondomain{f}{U}{\RR^n}\), that if ``\(f\) is invertible at the linear level at \(a\)'', then the original map\(f\) is invertible near \(a\).
-        \item Even \(f in \contClass{1}\) and \(\dvOp f\pqty{a}\) is invertible for all \(a \in u\), it does not follow that \(f\) is a global diffeomorphism in to its image.
+        \item The theorem says that for a \(\contClass{1}\) map \(\functiondomain{f}{U}{\RR^n}\), if ``\(f\) is invertible at the linear level at \(a\)'', then the original map \(f\) is invertible near \(a\).
+        \item Even if \(f \in \contClass{1}\) and \(\dvOp f\pqty{a}\) is invertible for all \(a \in U\), it does not follow that \(f\) is a global diffeomorphism onto its image.
     \end{itemize}
 \end{remarks}
 
@@ -103,11 +103,11 @@ This is also known as the \term{Banach Fixed Point Theorem} or the \term{Banach-
     \]
     since each partial derivative \(\pdv*{f_i}{x_j}\) is continuous at \(a\).
 
-    We will prove the theorem with \(W = \oball{a}{\flatfrac{1}{2}} \subseteq \RR^n\), and \(V = f\inverse \pqty{W} \cap \oball{a}{r} \subseteq U\), where \(f\inverse\) stands for the pre-image.
+    We will prove the theorem with \(W = \oball{f\pqty{a}}{\flatfrac{r}{2}} \subseteq \RR^n\), and \(V = f\inverse \pqty{W} \cap \oball{a}{r} \subseteq U\), where \(f\inverse\) stands for the pre-image.
 
     Note that \(W\) is open, so \(f\inverse\pqty{W}\) is open, since \(f\) is continuous. Hence \(V\) is open, and \(a \in V\).
 
-    \textbf{Step 1.} We first show that \(\rightbar{f}_V\) is a bijection. This is true if and only if for all \(y \in W\), there is a unique \(x \in V\) such that \(f\pqty{x} = y\). This is equivalent to show ing that there is a unique \(X\) such that
+    \textbf{Step 1.} We first show that \(\rightbar{f}_V\) is a bijection. This is true if and only if for all \(y \in W\), there is a unique \(x \in V\) such that \(f\pqty{x} = y\). This is equivalent to showing that there is a unique \(x\) such that
     \[
         y + x - f\pqty{x} = x.
     \]
@@ -146,7 +146,7 @@ This is also known as the \term{Banach Fixed Point Theorem} or the \term{Banach-
     \[
         \norm{\pqty{x_1 - x_2} - \pqty{f\pqty{x_1} - f\pqty{x_2}}} \leq \frac{1}{2} \norm{x_1 - x_2},
     \]
-    and by the triangular inequality, we have
+    and by the triangle inequality, we have
     \[
         \norm{x_1 - x_2} - \norm{f\pqty{x_1} - f\pqty{x_2}} \leq \norm{\pqty{x_1 - x_2} - \pqty{f\pqty{x_1} - f\pqty{x_2}}} \leq \frac{1}{2} \norm{x_1 - x_2}.
     \]
@@ -237,7 +237,7 @@ If we visualise this in the case where \(m = 1\) and \(n = 2\), then we have a c
     \]
     so \autoref{thm:inverse-function-thm} (Inverse Function Theorem) applies.
 
-    Then there is some open set \(V \subseteq U\), with \(\pqty{a, b} \in V\), such that the restriction \(\functiondomain{\rightbar{F}_V}{V}{Q = F\pqty{V}}\) is a diffeomorphism, where \(Q = F\pqty{V} \subseteq \RR^n\) is open. Let \(\functiondomain{G}{Q}{V}\) be the inverse of \(f\), with
+    Then there is some open set \(V \subseteq U\), with \(\pqty{a, b} \in V\), such that the restriction \(\functiondomain{\rightbar{F}_V}{V}{Q = F\pqty{V}}\) is a diffeomorphism, where \(Q = F\pqty{V} \subseteq \RR^n\) is open. Let \(\functiondomain{G}{Q}{V}\) be the inverse of \(F\), with
     \[
         G\pqty{x, y} = \pqty{G_1 \pqty{x, y}, G_2\pqty{x, y}} \in \RR^{n - m} \times \RR^m.
     \]
@@ -291,7 +291,7 @@ Still we have the following result.
         \[
             \forall t \in \ccintv{t_0 - \epsilon}{t_0 + \epsilon} \cap \ccintv{a}{b}: \dv{\vb{f}}{t} = \vb{F} \pqty{t, \vb{f}\pqty{t}}
         \]
-        and \(f\pqty{t_0} = \vb{x}_0\).
+        and \(\vb{f}\pqty{t_0} = \vb{x}_0\).
 
         \item \textbf{Global Solutions.} If we have the bound
         \[
@@ -301,23 +301,23 @@ Still we have the following result.
         \[
             \forall t \in \ccintv{a}{b}: \dv{\vb{f}}{t} = \vb{F} \pqty{t, \vb{f}\pqty{t}}
         \]
-        and \(f\pqty{t_0} = \vb{x}_0\).
+        and \(\vb{f}\pqty{t_0} = \vb{x}_0\).
     \end{enumerate}
 \end{theorem}
 
 \begin{remark}
-    Since \(\vb{F}\) is continuous and \(\vb{f}\) solve the differential equation, it follows that \(\dv*{\vb{f}}{t}\) is continuous, and hence \(\vb{f} \in \contClass{1}\).
+    Since \(\vb{F}\) is continuous and \(\vb{f}\) solves the differential equation, it follows that \(\dv*{\vb{f}}{t}\) is continuous, and hence \(\vb{f} \in \contClass{1}\).
 \end{remark}
 
 \begin{proof}
     We first show that (ii) \(\implies\) (i). Indeed, take any \(\epsilon\) such that
     \[
-        2 \epsilon \leq \frac{R}{\sup_{\substack{t \in \ccintv{a}{b} \\ \vb{x} \in \closure{\oball{\vb{x}_0}{R}}}} \norm{\vb{F}\pqty{t, \vb{x}}}}.
+        2 \epsilon < \frac{R}{\sup_{\substack{t \in \ccintv{a}{b} \\ \vb{x} \in \closure{\oball{\vb{x}_0}{R}}}} \norm{\vb{F}\pqty{t, \vb{x}}}}.
     \]
 
     If \(\ccintv{a_1}{b_1} = \ccintv{t_0 - \epsilon}{t_0 + \epsilon} \cap \ccintv{a}{b}\), then we have
     \[
-        \sup_{\substack{t \in \ccintv{a_1}{b_1} \\ \vb{x} \in \closure{\oball{\vb{x}_0}{R}}}} \norm{\vb{F}\pqty{t, \vb{x}}} \leq \sup_{\substack{t \in \ccintv{a}{b} \\ \vb{x} \in \closure{\oball{\vb{x}_0}{R}}}} \norm{\vb{F}\pqty{t, \vb{x}}} \leq \frac{R}{2\epsilon} = \frac{R}{b_1 - a_1}.
+        \sup_{\substack{t \in \ccintv{a_1}{b_1} \\ \vb{x} \in \closure{\oball{\vb{x}_0}{R}}}} \norm{\vb{F}\pqty{t, \vb{x}}} \leq \sup_{\substack{t \in \ccintv{a}{b} \\ \vb{x} \in \closure{\oball{\vb{x}_0}{R}}}} \norm{\vb{F}\pqty{t, \vb{x}}} < \frac{R}{2\epsilon} \leq \frac{R}{b_1 - a_1}.
     \]
 
     Applying (ii) with \(a = a_1\) and \(b = b_1\) gives (i).
@@ -337,32 +337,32 @@ Still we have the following result.
     We note that
     \begin{align*}
         \norm{T\pqty{\vb{f}}\pqty{t} - \vb{x}_0} &\leq \norm{\int_{t_0}^{t} \vb{F}\pqty{s, \vb{f}\pqty{s}} \dd{s}} \\
-        &\leq \int_{t_0}^{t} \norm{\vb{F}\pqty{s, \vb{f}\pqty{s}}} \dd{s} \\
+        &\leq \abs{\int_{t_0}^{t} \norm{\vb{F}\pqty{s, \vb{f}\pqty{s}}} \dd{s}} \\
         &\leq \sup_{\substack{t \in \ccintv{a}{b} \\ \vb{x} \in \closure{\oball{\vb{x}_0}{R}}}} \norm{\vb{F}\pqty{t, \vb{x}}} \pqty{b - a} \\
         &< R,
     \end{align*}
     so \(T\) maps \(X\) into itself. We also have for any two \(f_1, f_2 \in X\) and \(t \in \ccintv{a}{b}\), we have
     \begin{align*}
-        \norm{T\pqty{\vb{f}_1} \pqty{t} - T\pqty{\vb{f}_2} \pqty{t}} &\leq \int_{t_0}^{t} \norm{\vb{F}\pqty{s, \vb{f}_1\pqty{s}} - \vb{F}\pqty{s, \vb{f}_2\pqty{s}}} \dd{s} \\
-        &\leq k \pqty{b - a} \sup_{t \in \ccintv{a}{b}} \norm{\vb{f}_1\pqty{t} - \vb{f}_2\pqty{t}}.
+        \norm{T\pqty{\vb{f}_1} \pqty{t} - T\pqty{\vb{f}_2} \pqty{t}} &\leq \abs{\int_{t_0}^{t} \norm{\vb{F}\pqty{s, \vb{f}_1\pqty{s}} - \vb{F}\pqty{s, \vb{f}_2\pqty{s}}} \dd{s}} \\
+        &\leq K \pqty{b - a} \sup_{t \in \ccintv{a}{b}} \norm{\vb{f}_1\pqty{t} - \vb{f}_2\pqty{t}}.
     \end{align*}
 
     So in other words,
     \[
-        \sup_{t \in \ccintv{a}{b}} \norm{T\pqty{\vb{f}_1} \pqty{t} - T\pqty{\vb{f}_2} \pqty{t}} \leq k \pqty{b - a} \sup_{t \in \ccintv{a}{b}} \norm{\vb{f}_1\pqty{t} - \vb{f}_2\pqty{t}}.
+        \sup_{t \in \ccintv{a}{b}} \norm{T\pqty{\vb{f}_1} \pqty{t} - T\pqty{\vb{f}_2} \pqty{t}} \leq K \pqty{b - a} \sup_{t \in \ccintv{a}{b}} \norm{\vb{f}_1\pqty{t} - \vb{f}_2\pqty{t}}.
     \]
 
-    This is almost the contraction condition, and all we need to show is that \(k \pqty{b - a} < 1\) for \autoref{thm:contraction-mapping} (Contraction Mapping Theorem) to apply, in which we get a unique fixed point \(\vb{f} \in X\) such that \(T\pqty{\vb{f}} = \vb{f}\). This is equivalent to saying that \(\vb{f}\) is a solution to the ODE system.
+    This is almost the contraction condition, and all we need to show is that \(K \pqty{b - a} < 1\) for \autoref{thm:contraction-mapping} (Contraction Mapping Theorem) to apply, in which we get a unique fixed point \(\vb{f} \in X\) such that \(T\pqty{\vb{f}} = \vb{f}\). This is equivalent to saying that \(\vb{f}\) is a solution to the ODE system.
 
-    If this inequality is not the case, i.e., if \(k \pqty{b - a} \geq 1\), we use \autoref{cor:contraction-mapping-iterates}, with the following fact: we claim that for any integer \(m \geq 1\), for all \(t \in \ccintv{a}{b}\), we have
+    If this inequality is not the case, i.e., if \(K \pqty{b - a} \geq 1\), we use \autoref{cor:contraction-mapping-iterates}, with the following fact: we claim that for any integer \(m \geq 1\), for all \(t \in \ccintv{a}{b}\), we have
     \[
-        \norm{T^m \pqty{\vb{f}_1} \pqty{t} - T^m \pqty{\vb{f}_2} \pqty{t}} \leq \frac{\pqty{t - t_0}^m k^m}{m!} \norm{\vb{f}_1 - \vb{f}_2}
+        \norm{T^m \pqty{\vb{f}_1} \pqty{t} - T^m \pqty{\vb{f}_2} \pqty{t}} \leq \frac{\abs{t - t_0}^m K^m}{m!} \norm{\vb{f}_1 - \vb{f}_2}
     \]
     and we may check this by induction. Then, we have
     \[
-        \norm{T^m \pqty{\vb{f}_1} - T^m \pqty{\vb{f}_2}} \leq \frac{\pqty{b - a}^m k^m}{m!} \norm{\vb{f}_1 - \vb{f}_2}
+        \norm{T^m \pqty{\vb{f}_1} - T^m \pqty{\vb{f}_2}} \leq \frac{\pqty{b - a}^m K^m}{m!} \norm{\vb{f}_1 - \vb{f}_2}
     \]
     for all \(\vb{f}_1, \vb{f}_2 \in X\).
     
-    We then choose \(m\) large enough such that the constant \(\flatfrac{\pqty{b - a}^m k^m}{m!} < 1\). Then \(T^m\) is a contraction, and by \autoref{cor:contraction-mapping-iterates}, we have a unique fixed point of \(T\), which is the solution to the ODE system.
+    We then choose \(m\) large enough such that the constant \(\flatfrac{\pqty{b - a}^m K^m}{m!} < 1\). Then \(T^m\) is a contraction, and by \autoref{cor:contraction-mapping-iterates}, we have a unique fixed point of \(T\), which is the solution to the ODE system.
 \end{proof}

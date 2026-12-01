@@ -96,7 +96,7 @@ We would like to extend these structures to a more general setting of functions 
         \]
     \end{enumerate}
 
-    The proofs to that the final two norms satisfying the triangle inequality are left as exercises to the reader. In general, \(\pqty{\RR^k, \norm[p]{\cdot}}\) is a normed space for any \(p \geq 1\).
+    The proofs that the final two norms satisfy the triangle inequality are left as exercises to the reader. In general, \(\pqty{\RR^k, \norm[p]{\cdot}}\) is a normed space for any \(p \geq 1\).
 \end{example}
 
 \begin{example}[Space of Real-Number Sequences]
@@ -478,7 +478,7 @@ By using de Morgan's laws, we can immediately deduce the following theorem.
     \]
     for all \(j = 1, \dots, n\). Hence, \(x_j^{\pqty{k}} \to x_j\) in \(\RR\) for all \(j = 1, \dots, n\).
 
-    \(\impliedby\). For each \(j \in \set{1, 2, \ldots, n}\), there is some \(K_j \in \NN\), such that for all \(k \geq K_j\), we habe \(\abs{x_j^{\pqty{k}} - x_j} < \flatfrac{\epsilon}{\sqrt{n}}\).
+    \(\impliedby\). For each \(j \in \set{1, 2, \ldots, n}\), there is some \(K_j \in \NN\), such that for all \(k \geq K_j\), we have \(\abs{x_j^{\pqty{k}} - x_j} < \flatfrac{\epsilon}{\sqrt{n}}\).
 
     Set \(K = \max{K_1, K_2, \ldots, K_n}\). Then for all \(k \geq K\), we have
     \[
@@ -488,7 +488,7 @@ By using de Morgan's laws, we can immediately deduce the following theorem.
 \end{proof}
 
 \begin{remark}
-    Later, we will see that any norm-induced metric on \(\RR^n\) (and indeed, on any finite-dimensional vector space), are equivalent to each other, in a certain very precise way. Once we have this, convergence being componentwise will extend to any finite-dimensional vector space.
+    Later, we will see that any norm-induced metric on \(\RR^n\) (and indeed, on any finite-dimensional vector space) is equivalent to the others in a certain precise way. Once we have this, component-wise convergence will extend to any finite-dimensional vector space.
 \end{remark}
 
 \begin{definition}[Bounded Subsets]
@@ -545,7 +545,7 @@ By using de Morgan's laws, we can immediately deduce the following theorem.
         \end{cases}
     \]
 
-    Then note \(\norm[\infty]{e^{\pqty{k}}} = 1\), so the sequence is bounded. But there is no convergent subsequence: if there is a convergent subsequence \(e^{\pqty{k_j}} \to e = \pqty{c_1, e_2, \ldots} \in \ell_{\infty}\) such that \(\norm[\infty]{e^{\pqty{k_j}} - e} \to 0\), then for all \(l\), we have \(\abs{e_l^{\pqty{k_j}} - c_l} \to 0\) as \(j \to \infty\) by the definition of the \(\ell_{\infty}\) norm.
+    Then note \(\norm[\infty]{e^{\pqty{k}}} = 1\), so the sequence is bounded. But there is no convergent subsequence: if there is a convergent subsequence \(e^{\pqty{k_j}} \to e = \pqty{c_1, c_2, \ldots} \in \ell_{\infty}\) such that \(\norm[\infty]{e^{\pqty{k_j}} - e} \to 0\), then for all \(l\), we have \(\abs{e_l^{\pqty{k_j}} - c_l} \to 0\) as \(j \to \infty\) by the definition of the \(\ell_{\infty}\) norm.
 
     But \(e_l^{\pqty{k_j}} = 0\) for all sufficiently large \(j\), so \(e_l = 0\) for all \(l\). But \(\norm[\infty]{e^{\pqty{k_j}} - e} = \norm[\infty]{e^{\pqty{k_j}}} = 1\) for all \(j\), so the sequence cannot converge to \(e\).
 \end{example}
@@ -1087,7 +1087,7 @@ Being Lipschitz equivalent is an equivalence relation on the set of norms on a v
     Now, it suffices to prove that any other norm on \(V\) is Lipschitz equivalent to \(\norm[2]{\cdot}\). Let \(\norm{\cdot}\) be any norm on \(V\). Then we have
     \begin{align*}
         \norm{\vb{x}} &= \norm{\sum_{i = 1}^{n} x_i \vb{e}_i} \\
-        &\leq \sum_{i = 1}^{n} \norm{x_i \vb{e}_i} && \text{by the Triangular Inequality of }\norm{\cdot} \\
+        &\leq \sum_{i = 1}^{n} \norm{x_i \vb{e}_i} && \text{by the Triangle Inequality for }\norm{\cdot} \\
         &= \sum_{i = 1}^{n} \abs{x_i} \norm{\vb{e}_i} && \text{by Absolute Homogeneity of }\norm{\cdot} \\
         &\leq \sqrt{\sum_{i = 1}^{n} \norm{\vb{e}_i}^2} \sqrt{\sum_{i = 1}^{n} x_i^2} && \text{by Cauchy--Schwarz Inequality on } \RR^2 \\
         &= \sqrt{\sum_{i = 1}^{n} \norm{\vb{e}_i}^2} \norm[2]{\vb{x}}.
@@ -1196,7 +1196,7 @@ Being Lipschitz equivalent is an equivalence relation on the set of norms on a v
 On infinite-dimensional vector spaces, there are norms which are not Lipschitz equivalent.
 
 \begin{example}
-    Consider the sequence spaces \(\ell_1 \subseteq \ell_{\infty}\). Both the \(\norm[1]{\cdot}\) and \(\norm[\infty]{\cdot}\) are norms are defined on \(\ell_1\), but they are \emph{not} Lipschitz equivalent.
+    Consider the sequence spaces \(\ell_1 \subseteq \ell_{\infty}\). Both \(\norm[1]{\cdot}\) and \(\norm[\infty]{\cdot}\) are norms defined on \(\ell_1\), but they are \emph{not} Lipschitz equivalent.
 
     To see this, take
     \[
